@@ -1,15 +1,20 @@
-import logging
+from pathlib import Path
+
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import HomeAssistant
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN
 
-_LOGGER = logging.getLogger(__name__)
+CARD_FILE = Path(__file__).parent / "frontend" / "simple-sticky-note-card.js"
+CARD_URL = f"/{DOMAIN}/simple-sticky-note-card.js"
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the Simple Sticky Note component."""
-    # Static files are now served from the root www directory
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(CARD_URL, str(CARD_FILE), cache_headers=False)]
+    )
     hass.data[DOMAIN] = {}
     return True
 

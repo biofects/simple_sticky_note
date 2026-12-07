@@ -62,8 +62,7 @@ or
 
 1. Download the [latest release](https://github.com/biofects/simple_sticky_note/releases/latest)
 2. Extract and copy the `custom_components/simple_sticky_note` folder to your `config/custom_components/` directory
-3. Copy the `www` folder to your `config/` directory (merge with existing www folder)
-4. **Restart Home Assistant**
+3. **Restart Home Assistant**
 
 ## Quick Setup Guide
 
@@ -87,8 +86,8 @@ After restart:
 3. Search for **"Simple Sticky Note"**
 4. Follow the setup wizard to configure your initial note text
 
-### Step 3: Add the Frontend Resource (if needed)
-The card resource should be automatically available after installing via HACS. If you encounter issues:
+### Step 3: Add the Frontend Resource
+Home Assistant serves the card from the installed integration after restart. Register it as a JavaScript module using one of the methods below. If you previously registered a manually copied card, replace its resource URL with the one below.
 
 #### Method A: YAML Mode
 Add to your `configuration.yaml`:
@@ -97,14 +96,14 @@ Add to your `configuration.yaml`:
 lovelace:
   mode: yaml
   resources:
-    - url: /community/simple-sticky-note/simple-sticky-note-card.js
+    - url: /simple_sticky_note/simple-sticky-note-card.js
       type: module
 ```
 
 #### Method B: UI Mode
 1. Go to **Settings** → **Dashboards** → **⋮** → **Resources**
 2. Click **"+ Add Resource"**
-3. URL: `/community/simple-sticky-note/simple-sticky-note-card.js`
+3. URL: `/simple_sticky_note/simple-sticky-note-card.js`
 4. Resource type: **JavaScript Module**
 5. Click **Create**
 
@@ -238,12 +237,12 @@ simple_sticky_note/
 │       ├── config_flow.py
 │       ├── const.py
 │       ├── manifest.json
+│       ├── brand/
+│       │   └── icon.png
+│       ├── frontend/
+│       │   └── simple-sticky-note-card.js
 │       └── translations/
 │           └── en.json
-├── www/
-│   └── community/
-│       └── simple-sticky-note/
-│           └── simple-sticky-note-card.js
 ├── images/
 ├── hacs.json
 └── README.md
